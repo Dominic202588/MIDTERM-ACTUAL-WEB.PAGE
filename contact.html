@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Verdant Horizon</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.htm" class="nav-brand">Verdant <span>Horizon</span></a>
+    <ul class="nav-links">
+      <li><a href="index.htm">Home</a></li>
+      <li><button>About</button><ul class="dropdown-menu"><li><a href="our-science.htm">Our Science</a></li><li><a href="team.htm">Team</a></li><li><a href="mission.htm">Mission &amp; Vision</a></li><li><a href="partners.htm">Partners</a></li><li><a href="careers.htm">Careers</a></li><li><a href="accountability.htm">Our Accountability</a></li><li><a href="how-we-work.htm">How We Work</a></li><li><a href="history.htm">Our History</a></li></ul></li>
+      <li><button>What We Do</button><ul class="dropdown-menu"><li><a href="climate.htm">Tackle Climate Change</a></li><li><a href="ocean.htm">Protect Ocean, Land &amp; Fresh Water</a></li><li><a href="food.htm">Provide Food &amp; Water</a></li><li><a href="perspectives.htm">Perspectives</a></li><li><a href="reports.htm">Reports</a></li><li><a href="data.htm">Data &amp; Tools</a></li></ul></li>
+      <li><button>Get Involved</button><ul class="dropdown-menu"><li><a href="volunteer.htm">Volunteer</a></li><li><a href="events.htm">Attend Events</a></li><li><a href="take-action.htm">Take Action</a></li><li><a href="carbon-calculator.htm">Carbon Footprint Calculator</a></li><li><a href="explore-places.htm">Explore Places We Protect</a></li><li><a href="educational-resources.htm">Educational Resources</a></li></ul></li>
+      <li><button>Resources</button><ul class="dropdown-menu"><li><a href="blog.htm">Blog</a></li><li><a href="news.htm">News</a></li><li><a href="faq.htm">FAQ</a></li><li><a href="newsletter.htm">Newsletter</a></li><li><a href="impact-report.htm">Impact Report</a></li><li><a href="annual-report.htm">Annual Report</a></li><li><a href="press.htm">Press &amp; Media</a></li></ul></li>
+      <li><button>Give</button><ul class="dropdown-menu"><li><a href="donate.htm">Donate</a></li><li><a href="membership.htm">Become a Member</a></li><li><a href="renew.htm">Renew Membership</a></li><li><a href="give-monthly.htm">Give Monthly</a></li><li><a href="gift-estate.htm">Gift &amp; Estate Planning</a></li><li><a href="other-ways.htm">Other Ways to Give</a></li></ul></li>
+      <li><a href="contact.htm" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1600&q=80');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="section-tag">Contact</span>
+      <h1>We're real people.<br>Please <em>reach out.</em></h1>
+      <p>Whether you have a question, a media enquiry, or you just want to tell us something — we read every message and we reply.</p>
+    </div>
+  </div>
+  
+  
+  <div class="contact-section">
+    <div>
+      <span class="section-tag">Send a message</span>
+      <h2 class="section-title">Get in <em>touch</em></h2>
+      <form class="contact-form" id="contactForm">
+        <input type="text" placeholder="Your full name" required>
+        <input type="email" placeholder="Your email address" required>
+        <select required>
+          <option value="">What is this about?</option>
+          <option>General enquiry</option>
+          <option>Donations giving</option>
+          <option>Volunteering</option>
+          <option>Partnership proposal</option>
+          <option>Press  media</option>
+          <option>Research collaboration</option>
+          <option>Other</option>
+        </select>
+        <textarea placeholder="Your message" required></textarea>
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <span class="btn-text">Send Message</span>
+          <span class="btn-loading" style="display:none;">Sending...</span>
+        </button>
+      </form>
+      
+      <!-- Updated Success Message -->
+      <div id="contactSuccess" class="contact-success" style="display:none;">
+        <div class="success-icon">✅</div>
+        <h3>Transaction Successful!</h3>
+        <p>Thank you for helping our environment 🌿</p>
+        <p>you transact succefully,thank helping our our envronment</p>
+        <button onclick="resetForm()" class="btn-outline">Send Another Message</button>
+      </div>
+    </div>
+   
+  </div>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Show loading state
+      const submitBtn = document.getElementById('submitBtn');
+      const btnText = submitBtn.querySelector('.btn-text');
+      const btnLoading = submitBtn.querySelector('.btn-loading');
+      btnText.style.display = 'none';
+      btnLoading.style.display = 'inline';
+      submitBtn.disabled = true;
+      
+      
+      setTimeout(() => {
+        // Hide form and show success
+        document.querySelector('.contact-form').style.display = 'none';
+        document.getElementById('contactSuccess').style.display = 'block';
+        
+        // Reset button
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
+        submitBtn.disabled = false;
+      }, 1500);
+    });
+
+    function resetForm() {
+      document.querySelector('.contact-form').style.display = 'block';
+      document.getElementById('contactSuccess').style.display = 'none';
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+</body>
+</html>

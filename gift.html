@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Give Monthly | Verdant Horizon</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>  
+  <div class="top-buttons-block">
+    <div class="button-grid">
+      <a href="donate.htm" class="top-btn">Donate</a>
+      <a href="membership.htm" class="top-btn">Become Member</a>
+      <a href="renew.htm" class="top-btn">Renew</a>
+      <a href="give-monthly.htm" class="top-btn active">Give Monthly</a>
+      <a href="gift-estate.htm" class="top-btn">Estate Planning</a>
+      <a href="other-ways.htm" class="top-btn">Other Ways</a>
+    </div>
+  </div>
+  <nav class="navbar">
+    <a href="index.htm" class="nav-brand">Verdant <span>Horizon</span></a>
+    <ul class="nav-links">
+      <li><a href="index.htm">Home</a></li>
+      <li><button>About</button><ul class="dropdown-menu"><li><a href="our-science.htm">Our Science</a></li><li><a href="team.htm">Team</a></li><li><a href="mission.htm">Mission & Vision</a></li><li><a href="partners.htm">Partners</a></li><li><a href="careers.htm">Careers</a></li><li><a href="accountability.htm">Our Accountability</a></li><li><a href="how-we-work.htm">How We Work</a></li><li><a href="history.htm">Our History</a></li></ul></li>
+      <li><button>What We Do</button><ul class="dropdown-menu"><li><a href="climate.htm">Tackle Climate Change</a></li><li><a href="ocean.htm">Protect Ocean, Land & Fresh Water</a></li><li><a href="food.htm">Provide Food & Water</a></li><li><a href="perspectives.htm">Perspectives</a></li><li><a href="reports.htm">Reports</a></li><li><a href="data.htm">Data & Tools</a></li></ul></li>
+      <li><button>Get Involved</button><ul class="dropdown-menu"><li><a href="volunteer.htm">Volunteer</a></li><li><a href="events.htm">Attend Events</a></li><li><a href="take-action.htm">Take Action</a></li><li><a href="carbon-calculator.htm">Carbon Footprint Calculator</a></li><li><a href="explore-places.htm">Explore Places We Protect</a></li><li><a href="educational-resources.htm">Educational Resources</a></li></ul></li>
+      <li><button>Resources</button><ul class="dropdown-menu"><li><a href="blog.htm">Blog</a></li><li><a href="news.htm">News</a></li><li><a href="faq.htm">FAQ</a></li><li><a href="newsletter.htm">Newsletter</a></li><li><a href="impact-report.htm">Impact Report</a></li><li><a href="annual-report.htm">Annual Report</a></li><li><a href="press.htm">Press & Media</a></li></ul></li>
+      <li><button>Give</button><ul class="dropdown-menu"><li><a href="donate.htm">Donate</a></li><li><a href="membership.htm">Become a Member</a></li><li><a href="renew.htm">Renew Membership</a></li><li><a href="give-monthly.htm">Give Monthly</a></li><li><a href="gift-estate.htm">Gift & Estate Planning</a></li><li><a href="other-ways.htm">Other Ways to Give</a></li></ul></li>
+      <li><a href="contact.htm" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="section-tag">Give</span>
+      <h1>The most powerful<br>thing you can do is <em>keep showing up</em></h1>
+      <p>A monthly gift—even a small one—does more for conservation than a large one-off donation. Here's why, and how to set one up in two minutes.</p>
+    </div>
+  </div>
+  <div class="donate-section">
+    <div class="donation-container">
+      <form class="monthly-donation-form" id="monthlyForm">
+        <div class="donation-amounts">
+          <button type="button" class="amount-btn selected" data-amount="5">$5<span>/month</span></button>
+          <button type="button" class="amount-btn" data-amount="10">$10<span>/month</span></button>
+          <button type="button" class="amount-btn" data-amount="20">$20<span>/month</span></button>
+          <button type="button" class="amount-btn" data-amount="35">$35<span>/month</span></button>
+          <button type="button" class="amount-btn" data-amount="50">$50<span>/month</span></button>
+          <button type="button" class="amount-btn" data-amount="100">$100<span>/month</span></button>
+          <div class="custom-amount">
+            <span>$</span>
+            <input type="number" id="customAmt" placeholder="Other" min="1" class="custom-input">
+          </div>
+        </div>
+        <div class="donor-info">
+          <input type="text" id="donorName" placeholder="Full Name *" required>
+          <input type="email" id="donorEmail" placeholder="Email Address *" required>
+        </div>
+        <button type="submit" class="btn-primary btn-large submit-donation-btn" id="donateBtn">
+          <span class="btn-text">Start Monthly Giving →</span>
+          <span class="btn-loading" style="display: none;">
+            <span>Processing...</span>
+            <div class="spinner"></div>
+          </span>
+        </button>
+        <div class="security-notice">
+          🔒 Secure information 
+        </div>
+      </form>
+      <div id="donationSuccess" class="success-message-donation" style="display: none;">
+        <div class="success-header">
+          <div class="success-icon">✅</div>
+          <h3>Transaction Successful!</h3>
+        </div>
+        <div class="success-message">
+          <h4>MONTHLY GIFT – Transaction Successful</h4>
+          <p class="success-amount">Your monthly gift is now active!</p>
+          <p>Thank you for helping protect our environment.</p>
+        </div>
+        <div class="success-actions">
+          <button class="btn-secondary btn-large" onclick="resetForm()">Make Another Donation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+ 
+    document.querySelectorAll('.amount-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+        this.classList.add('selected');
+        document.getElementById('customAmt').value = '';
+      });
+    });
+
+    
+    document.getElementById('customAmt').addEventListener('input', function() {
+      if (this.value) {
+        document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('selected'));
+      }
+    });
+
+    // Form submission
+    document.getElementById('monthlyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('donorName').value.trim();
+      const email = document.getElementById('donorEmail').value.trim();
+      const selectedBtn = document.querySelector('.amount-btn.selected');
+      const customAmt = document.getElementById('customAmt').value.trim();
+      
+      // Validation
+      if (!name || !email) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+      
+      if (!selectedBtn && !customAmt) {
+        alert('Please select a donation amount.');
+        return;
+      }
+      
+      if (customAmt && (isNaN(customAmt) || customAmt < 1)) {
+        alert('Please enter a valid amount.');
+        return;
+      }
+
+      const amount = selectedBtn ? selectedBtn.dataset.amount : customAmt;
+
+      // Show loading state
+      const btn = document.getElementById('donateBtn');
+      const btnText = btn.querySelector('.btn-text');
+      const btnLoading = btn.querySelector('.btn-loading');
+      
+      btnText.style.display = 'none';
+      btnLoading.style.display = 'inline-flex';
+      btn.disabled = true;
+
+     
+      setTimeout(() => {
+        // Hide form, show success
+        document.querySelector('.monthly-donation-form').style.display = 'none';
+        document.getElementById('donationSuccess').style.display = 'block';
+        document.querySelector('.success-amount').textContent = `Your $${amount}/month gift is now active!`;
+        
+        
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
+        btn.disabled = false;
+      }, 2000);
+    });
+
+ 
+    function resetForm() {
+      document.getElementById('donationSuccess').style.display = 'none';
+      document.querySelector('.monthly-donation-form').style.display = 'block';
+      document.getElementById('monthlyForm').reset();
+      
+      
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+      document.querySelector('[data-amount="5"]').classList.add('selected');
+    }
+  </script>
+</body>
+</html>
